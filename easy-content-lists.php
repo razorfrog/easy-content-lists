@@ -4,7 +4,7 @@
  * Plugin Name:       Easy Content Lists
  * Plugin URI:        https://razorfrog.com/easy-content-lists/
  * Description:       Shortcodes for easily listing all your pages, posts, taxonomies, and tags.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Razorfrog Web Design
@@ -15,6 +15,13 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+define( 'RFLISTS_VERSION', '1.2.0' );
+define( 'RFLISTS_FILE', __FILE__ );
+
+if ( is_admin() ) {
+		require_once __DIR__ . '/includes/generator.php';
+}
 
 /**
  * Enqueues plugin styles.
@@ -171,11 +178,16 @@ if ( ! shortcode_exists( 'razorfrog_pages_list' ) ) {
 						'razorfrog_pages_list'
 				);
 
-				// Prepare arguments for get_pages.
+				// Prepare arguments for get_pages. It sorts by sort_column and sort_order, not
+				// orderby and order, so map the shortcode's names ("title", "date") to its columns.
+				$sort_column = sanitize_text_field( $atts['orderby'] );
+				if ( in_array( $sort_column, array( 'title', 'date', 'modified', 'name', 'author', 'parent' ), true ) ) {
+						$sort_column = 'post_' . $sort_column;
+				}
 				$args = array(
 						'post_status' => 'publish',
-						'orderby'     => sanitize_text_field( $atts['orderby'] ),
-						'order'       => sanitize_text_field( $atts['order'] ),
+						'sort_column' => $sort_column,
+						'sort_order'  => 'DESC' === strtoupper( sanitize_text_field( $atts['order'] ) ) ? 'DESC' : 'ASC',
 						'exclude'     => array_filter( array_map( 'intval', explode( ',', $atts['exclude'] ) ) ),
 						'child_of'    => intval( $atts['child_of'] ),
 				);
