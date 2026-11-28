@@ -272,8 +272,13 @@ function rflists_generator_page() {
 
 	$icon       = plugins_url( 'assets/razorfrog-icon.png', RFLISTS_FILE );
 	$post_types = array();
+	// Only types whose posts have their own pages (plus Pages), so every link in a list goes somewhere.
+	// wpb_gutenberg_param is WPBakery's internal type.
 	foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $pt ) {
-		if ( 'attachment' !== $pt->name ) {
+		if ( in_array( $pt->name, array( 'attachment', 'wpb_gutenberg_param' ), true ) ) {
+			continue;
+		}
+		if ( $pt->publicly_queryable || 'page' === $pt->name ) {
 			$post_types[ $pt->name ] = $pt->labels->name;
 		}
 	}
