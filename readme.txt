@@ -4,7 +4,7 @@ Tags: pages, posts, taxonomies, tags, lists
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,12 +13,14 @@ Shortcodes for easily listing all your pages, posts, taxonomies, and tags.
 == Description ==
 Easy Content Lists is a WordPress plugin that offers a set of shortcodes for efficiently listing pages, posts, taxonomies, and tags on your WordPress site. It provides users with an easy way to display content hierarchically and stylishly, offering various filtering and styling options.
 
+Don't want to remember the options? Go to Tools › Easy Content Lists: pick what to list, choose from your own pages, categories and tags, and copy the finished shortcode. A live preview shows the list as you change it.
+
 == Installation ==
 1. Upload the plugin files to the `/wp-content/plugins/easy-content-lists` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 
 == Usage ==
-Use the following shortcodes to display lists on your WordPress site:
+The easiest way to make a shortcode is the generator under Tools › Easy Content Lists (also linked from the plugin's row on the Plugins screen). Or write one yourself with these shortcodes to display lists on your WordPress site:
 
 - `[razorfrog_pages_list]` - For listing pages.
 - `[razorfrog_posts_list]` - For listing posts.
@@ -65,6 +67,10 @@ Use the following shortcodes to display lists on your WordPress site:
 - `error_message`: Message shown when there are no tags (default: 'ERROR: Can\'t find tags.', shown only to logged-in editors; a custom message shows to everyone; empty shows nothing)
 
 == Changelog ==
+= 1.2.0 =
+- New shortcode generator under Tools › Easy Content Lists: pick a list type and options from your own pages, post types, categories and tags, see a live preview, and copy the shortcode
+- Fixed: `orderby` and `order` on `[razorfrog_pages_list]` now work (pages were always sorted by title, A to Z)
+
 = 1.1.0 =
 - Added "Get help" and "Leave a review" links to the plugin's row on the Plugins screen
 

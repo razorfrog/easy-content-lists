@@ -4,7 +4,7 @@ Easy Content Lists is a WordPress plugin that offers a set of shortcodes for eff
 
 - **WordPress.org:** https://wordpress.org/plugins/easy-content-lists/
 - **Plugin page:** https://razorfrog.com/easy-content-lists/
-- **Current release:** 1.0.3 · requires WordPress 5.2 and PHP 7.2 · tested up to WordPress 6.9
+- **Current release:** 1.2.0 · requires WordPress 5.2 and PHP 7.2 · tested up to WordPress 7.1
 - **License:** GPLv2 or later
 
 `readme.txt` is the WordPress.org plugin page (description, FAQ, changelog). For help, use the plugin's support forum on WordPress.org.
