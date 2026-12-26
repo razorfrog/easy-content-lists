@@ -663,6 +663,7 @@ function rflists_generator_sidebar() {
 		'bulk-convert-post-format'    => array( 'Bulk Convert Post Format', __( 'Change the post format of every post in a category at once.', 'easy-content-lists' ) ),
 		'spinitron-player'            => array( 'Spinitron Player', __( 'A streaming player for radio stations that use Spinitron.', 'easy-content-lists' ) ),
 		'link-in-bio-report'          => array( 'Link in Bio Report', __( 'Counts taps on your Instagram links page and emails a weekly report.', 'easy-content-lists' ) ),
+		'accessible-restaurant-menus' => array( 'Accessible Restaurant Menus', __( 'Restaurant menus your staff can keep up to date, printed as accessible HTML.', 'easy-content-lists' ) ),
 	);
 	?>
 	<div class="ecl-sidebar">
